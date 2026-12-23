@@ -1,0 +1,201 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}WishSpark | Automated birthday wishes{% endblock %}
+{% block stylesheets %}
+     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% macro icon(d) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg>{% endmacro %}
+
+{% block body %}
+{% import _self as ui %}
+{% set links = {'Features':'features','How It Works':'how','Birthday Walls':'walls'} %}
+<header class="nav">
+    <a class="logo" href="#"><span>✦</span> WishSpark</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <div class="menu">
+        <nav>{% for label, id in links %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}</nav>
+        <div class="actions"><button class="ghost theme" type="button">❄️ Snow</button><a href="#">Log In</a><a class="btn" href="{{ path('app_register') }}">Start Free ✨</a></div>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="hero">
+        <div class="copy">
+            <p class="badge">✨ Automated birthday celebrations</p>
+            <h1>Make them feel like the <em>most important person</em> on their birthday.</h1>
+            <p class="lead">Schedule heartfelt automated Email and WhatsApp wishes that arrive at the perfect moment. Create collaborative memories they will cherish forever.</p>
+            <a class="btn big" href="{{ path('app_register') }}">✨ Get Started Free</a>
+        </div>
+        <div class="art">
+            <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+            <figure class="float photo">
+                <figcaption>Adaora’s Birthday Today! 🎉</figcaption>
+                <img src="{{ asset('images/landing.jpeg') }}" alt="Smiling woman wearing a birthday crown">
+            </figure>
+            <div class="float chat">
+                <p>Happy Birthday Adaora! 🥳 Wishing you more wins, joy, and laughter!</p>
+                <p>Open your special birthday wall:<br><a href="#walls">wishspark.com/adaora</a> 🎂✨</p>
+                <small>12:00 AM · <b>Sent ✓</b></small>
+            </div>
+            <div class="float greet">
+                <span>🎉</span>
+                <strong>HAPPY BIRTHDAY,<br>ADAORA!</strong>
+                <i></i><i></i><i></i>
+                <a class="btn" href="#walls">Visit Adaora’s Birthday Wall</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="reveal">
+        <p class="center"><span class="badge">🏷️ Platform features</span></p>
+        <h2 class="title">Everything you need to celebrate them</h2>
+        <div class="grid">
+            {% for f in [
+                {e:'✉️ 💬', tag:'Automated Email & WhatsApp', t:'Dual-Channel Auto Send', p:'Schedule heartfelt birthday wishes once. Our automated dispatch system sends them simultaneously via Email and WhatsApp at midnight or 6:00 AM local time.', img:['tobi','sarah'], note:'✅ Scheduled: Oct 14 • 12:00 AM'},
+                {e:'🔔 📅', tag:'Advance Reminders', t:'Pre-Birthday Reminders', p:'Get notified 3 days before and on the day. Never scramble last-minute: you have plenty of time to add inside jokes, voice notes, or buy a gift.', img:['tobi'], note:'3 days until Tobi’s Birthday 🎂', btn:'Write Wish'},
+                {e:'👥 🎉', tag:'Public Birthday Walls', t:'Collaborative Group Walls', p:'Generate a shared link for friends, family, and coworkers. Collect wishes, photos, videos, and gift wishlists in one joyous interactive space.', img:['tobi','chidi','sarah'], note:'Adaora’s Birthday Wall • 24 wishes received'}
+            ] %}
+                <article class="feat pop">
+                    <div class="emoji" aria-hidden="true">{{ f.e }}</div>
+                    <h4>{{ f.tag }}</h4>
+                    <h3>{{ f.t }}</h3>
+                    <p>{{ f.p }}</p>
+                    <div class="demo">
+                        <span class="faces">{% for i in f.img %}<img src="{{ asset('images/' ~ i ~ '.jpg') }}" alt="">{% endfor %}</span>
+                        <span>{{ f.note }}</span>
+                        {% if f.btn is defined %}<a class="ghost" href="#">{{ f.btn }}</a>{% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="how" class="reveal">
+        <h2 class="title">How WishSpark Works</h2>
+        <p class="sub">Three simple steps to make their day unforgettable</p>
+        <ol class="grid how">
+            {% for s in [
+                {e:'📅', t:'Add Friend & Date', p:'Import contacts or add your friend’s name, date of birth, WhatsApp number, and relationship in seconds.'},
+                {e:'📝', t:'Pick Template & Schedule', p:'Choose from funny, emotional, or Pidgin templates, customize your message, and set the exact delivery time.'},
+                {e:'🎂', t:'Auto-Send & Celebrate', p:'Wishes deliver automatically on the day. Share their public Birthday Wall link so friends can flood them with love.'}
+            ] %}
+                <li class="step pop"><b>0{{ loop.index }}</b><div class="emoji" aria-hidden="true">{{ s.e }}</div><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>
+            {% endfor %}
+        </ol>
+    </section>
+
+<section id="walls" class="reveal">
+    <p class="center"><span class="badge">✨ Collaborative memory wall</span></p>
+    <h2 class="title">Gather wishes, photos, and love on their Birthday Wall</h2>
+    <p class="sub">Share a single link with friends, family, and colleagues. No app install or login required for contributors.</p>
+
+    <div class="mwall">
+        <header class="bar">
+            <img class="av" src="{{ asset('images/group2.jpeg') }}" alt="Friends celebrating">
+            <div class="grow">
+                <h3>Adaora’s Birthday Wall</h3>
+                <small>24 wishes received • Happening Today 🎉</small>
+            </div>
+
+            <span class="faces">
+                <img src="{{ asset('images/collaborator1.jpeg') }}" alt="">
+                <img src="{{ asset('images/group2.jpeg') }}" alt="">
+                <img src="{{ asset('images/group3.jpeg') }}" alt="">
+            </span>
+            <small>+24</small>
+            <button class="ghost copy-link" type="button">🔗 Copy Link</button>
+            <a class="btn" href="#">✨ Drop a Wish</a>
+        </header>
+
+        <div class="wishes">
+            {% set wishes = [
+                {
+                    avatar: 'collaborator1.jpeg',
+                    name: 'Tobi (Best Gee)',
+                    time: '2 hours ago',
+                    message: 'Happy Birthday Ada! Wishing you your best year yet! 🥂 PS: No buying socks today!',
+                    photo: 'group3.jpeg',
+                    reactions: ['❤️ 14', '🥂 8']
+                },
+                {
+                    avatar: 'group2.jpeg',
+                    name: 'Mama Ada',
+                    time: '3 hours ago',
+                    message: 'Happy Birthday my darling daughter! May God bless you always! ❤️🙏🏾 You bring so much light and joy into our lives.',
+                    photo: 'group2.jpeg',
+                    reactions: ['❤️ 22', '🙏🏾 11']
+                },
+                {
+                    avatar: 'group3.jpeg',
+                    name: 'Sarah',
+                    time: 'Just now',
+                    message: 'Happy Birthday girl! So excited to celebrate with you tonight! 🎉✨ You deserve the absolute best day ever.',
+                    photo: 'girl.jpeg',
+                    reactions: ['❤️ 12', '🎉 9']
+                },
+                {
+                    avatar: 'collaborator1.jpeg',
+                    name: 'Chidi',
+                    time: '4 hours ago',
+                    message: 'Happy Birthday to the realest gee! Level don change, more wins and enjoyment only! 🎂🥳',
+                    reactions: []
+                },
+                {
+                    avatar: 'group2.jpeg',
+                    name: 'Aunty Blessing',
+                    time: '5 hours ago',
+                    message: 'Happy 25th Birthday Ada! Long life, prosperity, and divine favor in all you do! 💖✨',
+                    reactions: []
+                }
+            ] %}
+
+            {% for wish in wishes %}
+                <div class="col">
+                    <article class="wish pop">
+                        <div class="who">
+                            <img class="av" src="{{ asset('images/' ~ wish.avatar) }}" alt="">
+                            <div>
+                                <strong>{{ wish.name }}</strong><br>
+                                <small>{{ wish.time }}</small>
+                            </div>
+                        </div>
+
+                        <p>{{ wish.message }}</p>
+
+                        {% if wish.photo is defined %}
+                            <img class="pic" src="{{ asset('images/' ~ wish.photo) }}" alt="Photo shared by {{ wish.name }}">
+                        {% endif %}
+
+                        {% for reaction in wish.reactions %}
+                            <span class="react">{{ reaction }}</span>
+                        {% endfor %}
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="bar foot">
+            <span class="grow">👉 Friends can add photos, video snippets, or voice wishes in 2 seconds.</span>
+            <a class="btn" href="{{ path('app_register') }}">✨ Create a Free Wall for Someone</a>
+        </div>
+    </div>
+</section>
+
+
+    <section class="cta reveal">
+        <div><h2>Ready to spark their special day?</h2><p>Create your free account today and start making people feel important.</p></div>
+        <a class="btn" href="{{ path('app_register') }}">Create Free Account</a>
+    </section>
+
+    <footer>
+        <div><a class="logo" href="#"><span>✦</span> WishSpark</a><p>© {{ 'now'|date('Y') }} WishSpark. All rights reserved.</p></div>
+        <nav>{% for label, id in links %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}</nav>
+        <p>Made with ❤️ for birthdays everywhere</p>
+    </footer>
+</main>
+{% block javascript %}
+    <script src="{{ asset('js/index.js') }}"></script>
+{% endblock %}
+
+{% endblock %}
