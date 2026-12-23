@@ -1,0 +1,35 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Create Account | WishSpark{% endblock %}
+{% block heading %}Create Your Free Account{% endblock %}
+
+{% block stylesheets %}<link rel="stylesheet" href="{{ asset('styles/auth.css') }}">{% endblock %}
+
+{% block body %}
+    <h1>Join WishSpark ✨</h1>
+    <p class="sub">Start making your friends’ birthdays unforgettable.</p>
+
+    <form method="post" action="{{ path('app_register') }}">
+        <label for="name">Full Name</label>
+        <input id="name" name="full_name" placeholder="David Okafor" autocomplete="name" required>
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" name="email" placeholder="david.okafor@email.com" autocomplete="email" required>
+
+        <label for="phone">WhatsApp Number</label>
+        <div class="phone">
+            <select name="country_code" aria-label="Country code">
+                <option value="+234">🇳🇬 +234</option><option value="+233">🇬🇭 +233</option><option value="+254">🇰🇪 +254</option><option value="+27">🇿🇦 +27</option><option value="+44">🇬🇧 +44</option><option value="+1">🇺🇸 +1</option>
+            </select>
+            <input id="phone" type="tel" name="phone" placeholder="0812 345 6789" autocomplete="tel-national" required>
+        </div>
+
+        <div class="row"><label for="password">Create Password</label><output class="strength" aria-live="polite"></output></div>
+        <div class="pass"><input id="password" type="password" name="password" minlength="8" autocomplete="new-password" data-strength required><button type="button" class="eye" aria-label="Show password">👁</button></div>
+
+        <label class="check"><input type="checkbox" name="terms" required> <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span></label>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
+        <button class="submit">Create Free Account</button>
+    </form>
+    <p class="foot">Already have an account? <a href="{{ path('app_login') }}">Log in</a></p>
+{% endblock %}
