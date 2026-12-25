@@ -25,3 +25,4 @@
 ###< symfony/asset-mapper ###
 
 .env.test, .editorconfig
+.env.test, .editorconfig
